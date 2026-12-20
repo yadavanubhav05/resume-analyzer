@@ -27,3 +27,22 @@ class AnalysisReport(GeminiAnalysis):
     """Report returned to the client; tier is derived from score server-side."""
 
     tier: FitTier
+
+
+class AnalysisSummary(BaseModel):
+    """One row in the analysis history list."""
+
+    id: int
+    created_at: str  # ISO 8601, UTC
+    resume_filename: str
+    score: int
+    tier: FitTier
+
+
+class AnalysisRecord(AnalysisReport):
+    """A stored analysis: the full report plus what it was generated from."""
+
+    id: int
+    created_at: str  # ISO 8601, UTC
+    resume_filename: str
+    job_description: str
